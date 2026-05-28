@@ -1,1 +1,1 @@
-{"version":2,"defects":{"RestauranteTest::test_devolver_comanda_vacia":8},"times":{"RestauranteTest::test_devolver_comanda_vacia":0}}
+{"version":2,"defects":{"RestauranteTest::test_devolver_comanda_vacia":8,"RestauranteTest::test_a\u00f1adir_plato_devolver_comanda_actualizada":7},"times":{"RestauranteTest::test_devolver_comanda_vacia":0,"RestauranteTest::test_a\u00f1adir_plato_devolver_comanda_actualizada":0.001}}

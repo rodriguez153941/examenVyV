@@ -15,6 +15,11 @@ class RestauranteTest extends TestCase{
         $this->assertEquals("",$resultado);
     }
 
+    public function test_añadir_plato_devolver_comanda_actualizada(){
+        $resultado = $this->restaurante->procesarComanda("añadir Pizza");
+        $this->assertEquals("pizza x1",$resultado);
+    }
+
 }
 
 ?>
