@@ -5,6 +5,7 @@ use PHPUnit\Framework\TestCase;
 
 class RestauranteTest extends TestCase{
     private Restaurante $restaurante;
+    private Menu $menu;
 
     protected function setUp(): void{
         $this->restaurante = new Restaurante();

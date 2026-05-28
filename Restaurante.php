@@ -1,21 +1,57 @@
 <?php
-class Restaurante{
-    public function __construct(){
 
+interface Menu
+    {
+        public function getPrice(string $dish): ?float;
     }
+
+class Restaurante implements Menu{
+    private array $comanda;
+    private Menu $menu;
+    public function __construct(){
+        $this->comanda = [];
+        //$this->menu = $menu;
+    }
+    public function getPrice(string $plato): float{}
+
+    private function añadirPlato(string $plato, int $cantidad = 1 ){
+        //if($this->menu->getPrice($plato)==null){
+        //    return "El plato o existe";
+        //}
+        if(isset($this->comanda[$plato])){
+            $this->comanda[$plato] += $cantidad;
+       }
+       else{
+            $this->comanda[$plato] = $cantidad;
+       }
+    }
+
+    private function mostrarResultado(): string{
+        if(empty($this->comanda)){
+            return "";
+        }
+        $comandas = [];
+        ksort($this->comanda);
+        foreach($this->comanda as $platos => $cantidad){
+            $comandas[] = $platos . " x" . $cantidad;
+        }
+        $comandasActualizadas = implode(" ,",$comandas);
+        return $comandasActualizadas;
+    }
+
 
     public function procesarComanda(string $comanda): string{
         $comandaMinus = strtolower($comanda);
         $partes = explode(" ",$comandaMinus);
         if($partes[0]=="añadir"){
             if(count($partes)==3){
-                return $partes[1] . " x" .$partes[2];
+                $this->añadirPlato($partes[1],(int)$partes[2]);
             }
             else{
-                return $partes[1] . " x1";
+                $this->añadirPlato($partes[1]);
             }
         }
-        return "";
+        return $this->mostrarResultado();
     }
 }
 
