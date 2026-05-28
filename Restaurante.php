@@ -33,6 +33,11 @@ class Restaurante implements Menu{
         }
     }
 
+    private function vaciarComanda(){
+        $this->comanda = [];
+        return "La comanda ha sido vaciada";
+    }
+
     private function mostrarResultado(): string{
         if(empty($this->comanda)){
             return "";
@@ -66,8 +71,8 @@ class Restaurante implements Menu{
             }
         }
         else if($partes[0]=="vaciar"){
-            $this->comanda = [];
-            return "La comanda ha sido vaciada";
+            $vaciar = $this->vaciarComanda();
+            return $vaciar;
         }
         return $this->mostrarResultado();
     }
