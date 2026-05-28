@@ -26,6 +26,13 @@ class Restaurante implements Menu{
        }
     }
 
+    private function eliminarPlato(string $plato){
+        unset($this->comanda[$plato]);
+        if(empty($this->comanda)){
+            return "La comanda ha sido vaciada";
+        }
+    }
+
     private function mostrarResultado(): string{
         if(empty($this->comanda)){
             return "";
@@ -53,9 +60,9 @@ class Restaurante implements Menu{
             }
         }
         if($partes[0]=="eliminar"){
-            unset($this->comanda[$partes[1]]);
-            if(empty($this->comanda)){
-                return "La comanda ha sido vaciada";
+            $eliminar = $this->eliminarPlato($partes[1]);
+            if(is_string($eliminar)){
+                return $eliminar;
             }
         }
         return $this->mostrarResultado();
