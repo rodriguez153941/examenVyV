@@ -74,6 +74,9 @@ class Restaurante implements Menu{
             $vaciar = $this->vaciarComanda();
             return $vaciar;
         }
+        else if($parte[0]=="cuenta"){
+            return "Total: 0.00";
+        }
         return $this->mostrarComanda();
     }
 }

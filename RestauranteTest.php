@@ -47,7 +47,7 @@ class RestauranteTest extends TestCase{
     }
 
     public function test_cuenta_devolver_cuenta_vacia(){
-        $resultado = $this->restuarante->procesarComanda("cuenta");
+        $resultado = $this->restaurante->procesarComanda("cuenta");
         $this->assertEquals("Total: 0.00",$resultado);
     }
 
