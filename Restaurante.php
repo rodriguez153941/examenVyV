@@ -7,7 +7,7 @@ interface Menu
 
 class Restaurante implements Menu{
     private array $comanda;
-    private Menu $menu;
+    //private Menu $menu;
     public function __construct(){
         $this->comanda = [];
         //$this->menu = $menu;
@@ -38,7 +38,7 @@ class Restaurante implements Menu{
         return "La comanda ha sido vaciada";
     }
 
-    private function mostrarResultado(): string{
+    private function mostrarComanda(): string{
         if(empty($this->comanda)){
             return "";
         }
@@ -74,7 +74,7 @@ class Restaurante implements Menu{
             $vaciar = $this->vaciarComanda();
             return $vaciar;
         }
-        return $this->mostrarResultado();
+        return $this->mostrarComanda();
     }
 }
 
