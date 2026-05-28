@@ -59,11 +59,15 @@ class Restaurante implements Menu{
                 $this->añadirPlato($partes[1]);
             }
         }
-        if($partes[0]=="eliminar"){
+        else if($partes[0]=="eliminar"){
             $eliminar = $this->eliminarPlato($partes[1]);
             if(is_string($eliminar)){
                 return $eliminar;
             }
+        }
+        else if($partes[0]=="vaciar"){
+            $this->comanda = [];
+            return "La comanda ha sido vaciada";
         }
         return $this->mostrarResultado();
     }
