@@ -9,6 +9,11 @@ class RestauranteTest extends TestCase{
         $this->restaurante = new Restaurante();
     } 
 
+    public function test_devolver_comanda_vacia(){
+        $resultado = $this->restaurante->procesarComanda("");
+        $this->assertEquals("",$resultado);
+    }
+
 }
 
 ?>
