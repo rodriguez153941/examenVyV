@@ -35,6 +35,17 @@ class RestauranteTest extends TestCase{
         $this->assertEquals("La comanda ha sido vaciada",$resultado3);
     }
 
+    public function test_vaciar_comanda_devolver_comanda_actualizada(){
+        $resultado = $this->restaurante->procesarComanda("añadir Pizza");
+        $this->assertEquals("pizza x1",$resultado);
+
+        $resultado2 = $this->restaurante->procesarComanda("añadir agua 2");
+        $this->assertEquals("agua x2, pizza x1",$resultado2);
+
+        $resultado3 = $this->restaurante->procesarComanda("vaciar comanda");
+        $this->assertEquals("La comanda ha sido vaciada",$resultado3);
+    }
+
 
 }
 
