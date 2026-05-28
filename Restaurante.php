@@ -35,7 +35,7 @@ class Restaurante implements Menu{
         foreach($this->comanda as $platos => $cantidad){
             $comandas[] = $platos . " x" . $cantidad;
         }
-        $comandasActualizadas = implode(" ,",$comandas);
+        $comandasActualizadas = implode(", ",$comandas);
         return $comandasActualizadas;
     }
 
