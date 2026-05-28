@@ -40,6 +40,7 @@ class Restaurante implements Menu{
     }
 
 
+
     public function procesarComanda(string $comanda): string{
         $comandaMinus = strtolower($comanda);
         $partes = explode(" ",$comandaMinus);
@@ -49,6 +50,12 @@ class Restaurante implements Menu{
             }
             else{
                 $this->añadirPlato($partes[1]);
+            }
+        }
+        if($partes[0]=="eliminar"){
+            unset($this->comanda[$partes[1]]);
+            if(empty($this->comanda)){
+                return "La comanda ha sido vaciada";
             }
         }
         return $this->mostrarResultado();
